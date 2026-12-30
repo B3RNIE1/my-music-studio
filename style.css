@@ -1,0 +1,381 @@
+:root {
+  --bg-main: #0a0a0a;
+  --bg-panel: #141414;
+  --bg-track: #1b1b1b;
+  --bg-hover: #242424;
+  --border-color: #2c2c2c;
+  --orange-primary: #ff5500;
+  --orange-glow: rgba(255, 85, 0, 0.45);
+  --orange-dim: #993300;
+  --text-main: #f5f5f5;
+  --text-muted: #8e8e8e;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Transport Bar */
+.transport-bar {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-dot {
+  width: 14px;
+  height: 14px;
+  background: var(--orange-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--orange-primary);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 1.5px;
+}
+
+.accent {
+  color: var(--orange-primary);
+}
+
+.transport-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.8px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--orange-primary);
+  color: #000;
+}
+
+.btn-primary:hover {
+  background: #ff6a1f;
+  box-shadow: 0 0 14px var(--orange-glow);
+}
+
+.btn-secondary {
+  background: #292929;
+  color: var(--text-main);
+  border: 1px solid #3d3d3d;
+}
+
+.btn-secondary:hover {
+  background: #363636;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--orange-primary);
+  border: 1px solid var(--orange-primary);
+  display: inline-block;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 85, 0, 0.12);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.btn-ghost:hover {
+  color: var(--text-main);
+  border-color: #555;
+}
+
+/* Tempo Control */
+.tempo-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+input[type="range"] {
+  accent-color: var(--orange-primary);
+  cursor: pointer;
+}
+
+/* Studio Toolbar */
+.studio-toolbar {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tool-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-group label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.select-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+select {
+  background: var(--bg-track);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  min-width: 250px;
+  outline: none;
+}
+
+select:focus {
+  border-color: var(--orange-primary);
+}
+
+.status-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Timeline Grid */
+.timeline-wrapper {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.timeline-header {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  background: #101010;
+  min-width: 1150px;
+}
+
+.track-controls-header {
+  width: 280px;
+  flex-shrink: 0;
+  padding: 12px 16px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border-color);
+}
+
+.steps-header {
+  display: grid;
+  grid-template-columns: repeat(32, 1fr);
+  flex: 1;
+  padding: 8px 10px;
+  gap: 4px;
+}
+
+.step-number {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+}
+
+.step-number.beat-start {
+  color: var(--orange-primary);
+  font-weight: 700;
+}
+
+.tracks-container {
+  display: flex;
+  flex-direction: column;
+  min-width: 1150px;
+}
+
+.track-row {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-track);
+  transition: background 0.15s;
+}
+
+.track-row:last-child {
+  border-bottom: none;
+}
+
+.track-info {
+  width: 280px;
+  flex-shrink: 0;
+  padding: 12px 14px;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.track-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.track-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 185px;
+}
+
+.track-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-btn {
+  background: #262626;
+  color: var(--text-muted);
+  border: 1px solid #383838;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mini-btn.active-mute {
+  background: var(--orange-primary);
+  color: #000;
+  border-color: var(--orange-primary);
+}
+
+.mini-btn.delete-btn:hover {
+  background: #cc2900;
+  color: #fff;
+}
+
+.track-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.note-select {
+  min-width: 72px;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+}
+
+.vol-slider {
+  width: 95px;
+}
+
+.trim-label {
+  font-size: 0.72rem;
+  color: var(--orange-primary);
+}
+
+/* Sequencer Steps */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(32, 1fr);
+  flex: 1;
+  padding: 10px;
+  gap: 4px;
+  align-items: center;
+}
+
+.step-cell {
+  height: 36px;
+  background: #252525;
+  border: 1px solid #303030;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.1s ease;
+}
+
+.step-cell.beat-group {
+  background: #2c2c2c;
+}
+
+.step-cell:hover {
+  border-color: var(--orange-primary);
+}
+
+.step-cell.active {
+  background: var(--orange-primary);
+  border-color: #ff884d;
+  box-shadow: 0 0 10px var(--orange-glow);
+}
+
+.step-cell.playing {
+  outline: 2px solid #ffffff;
+  transform: scale(1.06);
+  z-index: 2;
+}
