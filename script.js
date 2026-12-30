@@ -1,6 +1,7 @@
 const TOTAL_STEPS = 32;
 let currentStep = 0;
 let isPlaying = false;
+let sequencerStarted = false;
 let tracks = [];
 let trackIdCounter = 1;
 
@@ -166,6 +167,7 @@ async function handleMediaUpload(event) {
   statusEl.textContent = `Decoding "${file.name}"...`;
 
   try {
+    await Tone.start();
     const arrayBuffer = await file.arrayBuffer();
     const audioCtx = Tone.getContext().rawContext;
     const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
@@ -353,23 +355,28 @@ function triggerTrackSound(track, time) {
   }
 }
 
-// Main Sequencer Loop
-Tone.Transport.scheduleRepeat(time => {
-  const stepToPlay = currentStep;
+// Setup Main Sequencer Loop
+function initSequencer() {
+  if (sequencerStarted) return;
+  sequencerStarted = true;
 
-  tracks.forEach(track => {
-    if (track.steps[stepToPlay]) {
-      triggerTrackSound(track, time);
-    }
-  });
+  Tone.Transport.scheduleRepeat(time => {
+    const stepToPlay = currentStep;
 
-  Tone.Draw.schedule(() => {
-    document.querySelectorAll(".step-cell.playing").forEach(el => el.classList.remove("playing"));
-    document.querySelectorAll(`.step-cell[data-step="${stepToPlay}"]`).forEach(el => el.classList.add("playing"));
-  }, time);
+    tracks.forEach(track => {
+      if (track.steps[stepToPlay]) {
+        triggerTrackSound(track, time);
+      }
+    });
 
-  currentStep = (currentStep + 1) % TOTAL_STEPS;
-}, "16n");
+    Tone.Draw.schedule(() => {
+      document.querySelectorAll(".step-cell.playing").forEach(el => el.classList.remove("playing"));
+      document.querySelectorAll(`.step-cell[data-step="${stepToPlay}"]`).forEach(el => el.classList.add("playing"));
+    }, time);
+
+    currentStep = (currentStep + 1) % TOTAL_STEPS;
+  }, "16n");
+}
 
 // Pre-loaded Full Demo Song
 function loadDemoSong() {
@@ -394,6 +401,7 @@ function loadDemoSong() {
 // Transport & UI Event Listeners
 document.getElementById("play-btn").onclick = async () => {
   await Tone.start();
+  initSequencer();
   if (!isPlaying) {
     Tone.Transport.start();
     isPlaying = true;
@@ -429,7 +437,7 @@ document.getElementById("bpm-slider").oninput = e => {
 
 document.getElementById("media-upload").onchange = handleMediaUpload;
 
-// Initialize Studio
+// Initialize Studio UI
 Tone.Transport.bpm.value = 118;
 populateInstrumentSelect();
 buildStepsHeader();
