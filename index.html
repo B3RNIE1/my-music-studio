@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMBER DAW — Studio Sequencer</title>
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <!-- Tone.js Audio Engine -->
+  <script src="https://cloudflare.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Transport Bar -->
+    <header class="transport-bar">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <h1>EMBER <span class="accent">DAW</span></h1>
+      </div>
+
+      <div class="transport-controls">
+        <button id="play-btn" class="btn btn-primary">▶ PLAY</button>
+        <button id="stop-btn" class="btn btn-secondary">■ STOP</button>
+        <button id="clear-btn" class="btn btn-ghost">CLEAR ALL</button>
+        <button id="demo-btn" class="btn btn-ghost">LOAD DEMO</button>
+      </div>
+
+      <div class="tempo-control">
+        <label for="bpm-slider">BPM: <span id="bpm-value" class="accent">118</span></label>
+        <input type="range" id="bpm-slider" min="60" max="180" value="118" />
+      </div>
+    </header>
+
+    <!-- Instrument & Custom Media Toolbar -->
+    <section class="studio-toolbar">
+      <div class="tool-group">
+        <label for="instrument-select">ADD INSTRUMENT TRACK (24 AVAILABLE):</label>
+        <div class="select-row">
+          <select id="instrument-select"></select>
+          <button id="add-track-btn" class="btn btn-primary">+ ADD TRACK</button>
+        </div>
+      </div>
+
+      <div class="tool-group custom-media-group">
+        <label for="media-upload">IMPORT AUDIO OR VIDEO FILE (.MP3, .WAV, .MP4, .WEBM):</label>
+        <div class="select-row">
+          <label for="media-upload" class="btn btn-outline file-label">
+            📁 CHOOSE AUDIO / VIDEO
+          </label>
+          <input type="file" id="media-upload" accept="audio/*,video/*" hidden />
+          <span id="upload-status" class="status-text">Extracts audio automatically</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Timeline Sequencer -->
+    <main class="timeline-wrapper">
+      <div class="timeline-header">
+        <div class="track-controls-header">TRACKS & PITCH</div>
+        <div class="steps-header" id="steps-header"></div>
+      </div>
+      <div id="tracks-container" class="tracks-container"></div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
